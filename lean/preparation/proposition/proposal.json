@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $J_x,J_y,J_z$ be Hermitian complex $n\\times n$ matrices ($n\\in\\mathbb N$) with $[J_x,J_y]=iJ_z$, $[J_y,J_z]=iJ_x$, $[J_z,J_x]=iJ_y$ (equivalently $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$) and $\\sum_aJ_a^2=C\\mathbf 1$ for a real $C$. Set $S_{ab}=(J_aJ_b+J_bJ_a)/2$ and $Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$. Then $\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\,\\mathbf 1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Matrix\n\n/-- Lemma 1 (normalization): for Hermitian spin operators `J_x, J_y, J_z` (indices 0,1,2)\nobeying `[J_a, J_b] = i Σ_c ε_{abc} J_c` and with Casimir `Σ_a J_a^2 = C·1`, put\n`S_{ab} = (J_aJ_b + J_bJ_a)/2`, `Q_{ab} = S_{ab} - (C/3) δ_{ab} 1`; then\n`Σ_{a,b} Q_{ab}^2 = C(4C-3)/6 · 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (J : Fin 3 → Matrix (Fin n) (Fin n) ℂ) (C : ℝ),\n    (∀ a, (J a).IsHermitian) →\n    J 0 * J 1 - J 1 * J 0 = Complex.I • J 2 →\n    J 1 * J 2 - J 2 * J 1 = Complex.I • J 0 →\n    J 2 * J 0 - J 0 * J 2 = Complex.I • J 1 →\n    ∑ a, J a * J a = (C : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) →\n    let Q : Fin 3 → Fin 3 → Matrix (Fin n) (Fin n) ℂ := fun a b =>\n      (1 / 2 : ℂ) • (J a * J b + J b * J a)\n        - (if a = b then (C : ℂ) / 3 else 0) • (1 : Matrix (Fin n) (Fin n) ℂ)\n    ∑ a, ∑ b, Q a b * Q a b = ((C : ℂ) * (4 * C - 3) / 6) • (1 : Matrix (Fin n) (Fin n) ℂ)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0f2960ce4ec2df27028c270b1092db515bdd7934",
+  "reading": {
+    "en": {
+      "contribution": "The proof is purely algebraic: expand $\\sum Q_{ab}^2$, use the commutation relations to obtain the double-commutator identity $\\sum_aJ_aJ_bJ_a=(C-1)J_b$, and reduce everything to the Casimir $C$.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (this note) as a lemma toward the main theorem.",
+      "motivation": "It supplies the Kraus normalization that makes the quadrupole map $\\Phi$ trace preserving (and unital) for any spin, without appealing to covariance. For the spin-four matrices ($C=20$) it gives $\\sum Q_{ab}^2=(770/3)\\mathbf 1$.",
+      "statement": "Let $J_x,J_y,J_z$ be Hermitian complex $n\\times n$ matrices ($n\\in\\mathbb N$) with $[J_x,J_y]=iJ_z$, $[J_y,J_z]=iJ_x$, $[J_z,J_x]=iJ_y$ (equivalently $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$) and $\\sum_aJ_a^2=C\\mathbf 1$ for a real $C$. Set $S_{ab}=(J_aJ_b+J_bJ_a)/2$ and $Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$. Then $\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\,\\mathbf 1$.",
+      "title": "Quadrupole normalization identity for spin operators"
+    },
+    "zh": {
+      "contribution": "证明纯属代数：展开 $\\sum Q_{ab}^2$，利用对易关系得到双重对易恒等式 $\\sum_aJ_aJ_bJ_a=(C-1)J_b$，并把一切化为 Casimir 量 $C$。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang（本文）作为主定理的引理证明。",
+      "motivation": "它给出使四极映射 $\\Phi$ 保迹（且保单位）的 Kraus 归一化，对任意自旋成立，无需借助协变性。对自旋四矩阵（$C=20$）得 $\\sum Q_{ab}^2=(770/3)\\mathbf 1$。",
+      "statement": "设 $J_x,J_y,J_z$ 为 Hermite 复 $n\\times n$ 矩阵（$n\\in\\mathbb N$），满足 $[J_x,J_y]=iJ_z$，$[J_y,J_z]=iJ_x$，$[J_z,J_x]=iJ_y$（等价于 $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$），且对某个实数 $C$ 有 $\\sum_aJ_a^2=C\\mathbf 1$。令 $S_{ab}=(J_aJ_b+J_bJ_a)/2$，$Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$。则 $\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\,\\mathbf 1$。",
+      "title": "自旋算符的四极归一化恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171531-1BF4-Quadrupole-normalization-identity-for-spin-operators",
+  "review_scope": {
+    "boundary_cases": "Includes $n=0$ and the trivial rep $C=0$; for spin 1/2 ($C=3/4$) both sides vanish.",
+    "correspondence": {
+      "conclusion": "$\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\mathbf 1$.",
+      "correspondence": "The hypotheses are exactly the source context for 'spin Casimir C': Hermitian J_a, the three cyclic commutators [J_x,J_y]=iJ_z etc. (equivalent to the ε-form), and Σ J_a² = C·1. Q_ab = (J_aJ_b+J_bJ_a)/2 - (C/3)δ_ab·1 matches the lemma, and the conclusion Σ_{a,b} Q_ab² = C(4C-3)/6 · 1 is the stated identity. Quantifying over all dimensions n and real C is the lemma's generality. The identity follows from the commutation relations alone (ΣS² = C² - C/2, minus C²/3), so the statement is true and not vacuous: spin four with C=20 instantiates it.",
+      "definitions": "$S_{ab}=(J_aJ_b+J_bJ_a)/2$, $Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$ for $a,b\\in\\{x,y,z\\}$. 'Spin operators with Casimir $C$': Hermitian $J_x,J_y,J_z$ with $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$ and $\\sum_aJ_a^2=C\\mathbf 1$.",
+      "hypotheses": "$J_a$ Hermitian; $[J_x,J_y]=iJ_z$, $[J_y,J_z]=iJ_x$, $[J_z,J_x]=iJ_y$ (equivalent to the $\\epsilon$ form); $\\sum_aJ_a^2=C\\mathbf 1$.",
+      "reviewer": "site-review-1Qdk85nuUTwy0DTij5kRrg0IN1sSW2PXk9qVLqf0WHE",
+      "scope": "Original curated target direct-8789e6df1ee314476f9468ac / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $J_x,J_y,J_z$ be Hermitian complex $n\\times n$ matrices ($n\\in\\mathbb N$) with $[J_x,J_y]=iJ_z$, $[J_y,J_z]=iJ_x$, $[J_z,J_x]=iJ_y$ (equivalently $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$) and $\\sum_aJ_a^2=C\\mathbf 1$ for a real $C$. Set $S_{ab}=(J_aJ_b+J_bJ_a)/2$ and $Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$. Then $\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\,\\mathbf 1$."
+    },
+    "dependencies": "Commutation relations, the double-commutator identity $\\sum_aJ_aJ_bJ_a=(C-1)J_b$.",
+    "domains": "$n\\in\\mathbb N$, $J_a$ complex $n\\times n$ matrices, $C\\in\\mathbb R$.",
+    "nonvacuity": "The spin-four matrices of Eq. (spin) satisfy the hypotheses with $C=20$ (source), giving $\\sum Q_{ab}^2=(770/3)\\mathbf 1$.",
+    "preparer": "site-publication-0f2960ce4ec2df27028c270b1092db515bdd7934",
+    "reviewer": "site-review-1Qdk85nuUTwy0DTij5kRrg0IN1sSW2PXk9qVLqf0WHE",
+    "source_sha256": "2c62eff36c4a846c18891d6e7bbb1f4e9e69498b50faa83b2f102305eebed1d6",
+    "target_digest": "ace6fbeda6da871c6ceb5281bb9510244c41a6d760fb64bc2f28aee70e60dd04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 5033..5166 sha256 ad444aeab70b952913f451302562b2e8b174418076217f57b8e97d5c7cf4f6d5; quote_2: bytes 4669..4788 sha256 368916fe311c98dc7956e9f6fef9540d48e2419450a38b805adf659a7eb0cc08",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23884884\", \"current_version\": 4, \"doi\": \"10.5281/zenodo.23884885\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 18540, \"sha256\": \"3348000be59f47cf185efbb70419f585656f0bd3a2a9746f7fa173b0a4f4cc52\", \"url\": \"/api/v1/collected-papers/denis-lacaille-martin-serrano-ensastiga-2026-anticoherence-trace-distance/files/source?version=4\"}, \"work\": \"denis-lacaille-martin-serrano-ensastiga-2026-anticoherence-trace-distance\"}",
+    "revision": "0f2960ce4ec2df27028c270b1092db515bdd7934",
+    "sha256": "2c62eff36c4a846c18891d6e7bbb1f4e9e69498b50faa83b2f102305eebed1d6"
+  },
+  "source_digest": "2c62eff36c4a846c18891d6e7bbb1f4e9e69498b50faa83b2f102305eebed1d6",
+  "sources": {
+    "README.md": {
+      "sha256": "2c62eff36c4a846c18891d6e7bbb1f4e9e69498b50faa83b2f102305eebed1d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Lemma 1 (normalization): for Hermitian spin operators `J_x, J_y, J_z` (indices 0,1,2)\nobeying `[J_a, J_b] = i Σ_c ε_{abc} J_c` and with Casimir `Σ_a J_a^2 = C·1`, put\n`S_{ab} = (J_aJ_b + J_bJ_a)/2`, `Q_{ab} = S_{ab} - (C/3) δ_{ab} 1`; then\n`Σ_{a,b} Q_{ab}^2 = C(4C-3)/6 · 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (J : Fin 3 → Matrix (Fin n) (Fin n) ℂ) (C : ℝ),\n    (∀ a, (J a).IsHermitian) →\n    J 0 * J 1 - J 1 * J 0 = Complex.I • J 2 →\n    J 1 * J 2 - J 2 * J 1 = Complex.I • J 0 →\n    J 2 * J 0 - J 0 * J 2 = Complex.I • J 1 →\n    ∑ a, J a * J a = (C : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) →\n    let Q : Fin 3 → Fin 3 → Matrix (Fin n) (Fin n) ℂ := fun a b =>\n      (1 / 2 : ℂ) • (J a * J b + J b * J a)\n        - (if a = b then (C : ℂ) / 3 else 0) • (1 : Matrix (Fin n) (Fin n) ℂ)\n    ∑ a, ∑ b, Q a b * Q a b = ((C : ℂ) * (4 * C - 3) / 6) • (1 : Matrix (Fin n) (Fin n) ℂ)\n",
+    "state": "preparing",
+    "target_digest": "ace6fbeda6da871c6ceb5281bb9510244c41a6d760fb64bc2f28aee70e60dd04"
+  },
+  "target_id": "proposition"
+}
