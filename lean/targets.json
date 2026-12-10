@@ -24,6 +24,30 @@
           "value": "它给出使四极映射 $\\Phi$ 保迹（且保单位）的 Kraus 归一化，对任意自旋成立，无需借助协变性。对自旋四矩阵（$C=20$）得 $\\sum Q_{ab}^2=(770/3)\\mathbf 1$。\n\n证明纯属代数：展开 $\\sum Q_{ab}^2$，利用对易关系得到双重对易恒等式 $\\sum_aJ_aJ_bJ_a=(C-1)J_b$，并把一切化为 Casimir 量 $C$。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes $n=0$ and the trivial rep $C=0$; for spin 1/2 ($C=3/4$) both sides vanish.",
+        "correspondence": {
+          "conclusion": "$\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\mathbf 1$.",
+          "correspondence": "The hypotheses are exactly the source context for 'spin Casimir C': Hermitian J_a, the three cyclic commutators [J_x,J_y]=iJ_z etc. (equivalent to the ε-form), and Σ J_a² = C·1. Q_ab = (J_aJ_b+J_bJ_a)/2 - (C/3)δ_ab·1 matches the lemma, and the conclusion Σ_{a,b} Q_ab² = C(4C-3)/6 · 1 is the stated identity. Quantifying over all dimensions n and real C is the lemma's generality. The identity follows from the commutation relations alone (ΣS² = C² - C/2, minus C²/3), so the statement is true and not vacuous: spin four with C=20 instantiates it.",
+          "definitions": "$S_{ab}=(J_aJ_b+J_bJ_a)/2$, $Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$ for $a,b\\in\\{x,y,z\\}$. 'Spin operators with Casimir $C$': Hermitian $J_x,J_y,J_z$ with $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$ and $\\sum_aJ_a^2=C\\mathbf 1$.",
+          "hypotheses": "$J_a$ Hermitian; $[J_x,J_y]=iJ_z$, $[J_y,J_z]=iJ_x$, $[J_z,J_x]=iJ_y$ (equivalent to the $\\epsilon$ form); $\\sum_aJ_a^2=C\\mathbf 1$.",
+          "reviewer": "site-review-1Qdk85nuUTwy0DTij5kRrg0IN1sSW2PXk9qVLqf0WHE",
+          "scope": "Original curated target direct-8789e6df1ee314476f9468ac / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $J_x,J_y,J_z$ be Hermitian complex $n\\times n$ matrices ($n\\in\\mathbb N$) with $[J_x,J_y]=iJ_z$, $[J_y,J_z]=iJ_x$, $[J_z,J_x]=iJ_y$ (equivalently $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$) and $\\sum_aJ_a^2=C\\mathbf 1$ for a real $C$. Set $S_{ab}=(J_aJ_b+J_bJ_a)/2$ and $Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\mathbf 1$. Then $\\sum_{a,b}Q_{ab}^2=\\frac{C(4C-3)}{6}\\,\\mathbf 1$."
+        },
+        "dependencies": "Commutation relations, the double-commutator identity $\\sum_aJ_aJ_bJ_a=(C-1)J_b$.",
+        "domains": "$n\\in\\mathbb N$, $J_a$ complex $n\\times n$ matrices, $C\\in\\mathbb R$.",
+        "evidence": {
+          "audit_sha256": "ef84dcd271ccc047328a3e7d3b8cea75f8b52f5ba46ece171fb361bc5b5b1d2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f10b20d2ce48e725272b38589cb9b3725910beaa31065168746de74e28428fba"
+        },
+        "nonvacuity": "The spin-four matrices of Eq. (spin) satisfy the hypotheses with $C=20$ (source), giving $\\sum Q_{ab}^2=(770/3)\\mathbf 1$.",
+        "preparer": "site-publication-0f2960ce4ec2df27028c270b1092db515bdd7934",
+        "reviewer": "site-review-1Qdk85nuUTwy0DTij5kRrg0IN1sSW2PXk9qVLqf0WHE",
+        "source_sha256": "2c62eff36c4a846c18891d6e7bbb1f4e9e69498b50faa83b2f102305eebed1d6",
+        "target_digest": "ace6fbeda6da871c6ceb5281bb9510244c41a6d760fb64bc2f28aee70e60dd04"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "0f2960ce4ec2df27028c270b1092db515bdd7934",
         "sha256": "2c62eff36c4a846c18891d6e7bbb1f4e9e69498b50faa83b2f102305eebed1d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ace6fbeda6da871c6ceb5281bb9510244c41a6d760fb64bc2f28aee70e60dd04"
     }
   }
